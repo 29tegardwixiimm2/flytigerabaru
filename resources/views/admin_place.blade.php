@@ -40,6 +40,7 @@
                         </a>
                         
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item text-center" href="/admin/users">Kelola User</a></li>
                             <li><a class="dropdown-item text-center" href="/admin/ticket">Periksa Pesanan</a></li>
                             <li><hr class="dropdown-divider"></li>
 

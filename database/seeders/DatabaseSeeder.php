@@ -24,15 +24,15 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         User::factory()->create([
-            "name" => 'Widia RM',
-            "email" => "widia@rm.com",
-            "username" => "widia",
+            "name" => 'dwi ',
+            "email" => "dwia@rm.com",
+            "username" => "dwip",
             "password" => bcrypt("123")
         ]);
 
         Admins::factory()->create([
-            "name" => "Hana TN",
-            "username" => "hana",
+            "name" => "tegar",
+            "username" => "tegar",
             "password" => bcrypt("123")
         ]);
 

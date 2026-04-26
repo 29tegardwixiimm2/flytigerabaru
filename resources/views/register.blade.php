@@ -17,8 +17,8 @@
 
         <div class="w-100 row row-col-2 container px-4 m-auto">
             <div class="col-6 m-auto mt-4">
-                <label for="name" class="form-label @error('name') is-invalid @enderror">Nama Anda:</label>
-                <input type="text" name="name" class="form-control bg-body shadow-sm" value="{{ old('name') }}" required>
+                <label for="name" class="form-label">Nama Anda:</label>
+                <input type="text" name="name" class="form-control bg-body shadow-sm @error('name') is-invalid @enderror" value="{{ old('name') }}" required>
                 
                 @error('name')
                 <div class="invalid-feedback">
@@ -26,10 +26,19 @@
                 </div>
                 @enderror
 
-                <label for="email" class="form-label mt-3 @error('email') is-invalid @enderror">Email Anda:</label>
-                <input type="email" name="email" class="form-control bg-body shadow-sm" value="{{ old('email') }}" required>
+                <label for="email" class="form-label mt-3">Email Anda:</label>
+                <input type="email" name="email" class="form-control bg-body shadow-sm @error('email') is-invalid @enderror" value="{{ old('email') }}" required>
 
                 @error('email')
+                <div class="invalid-feedback">
+                    {{ $message }}
+                </div>
+                @enderror
+
+                <label for="nomor_hp" class="form-label mt-3">Nomor HP Anda:</label>
+                <input type="text" name="nomor_hp" class="form-control bg-body shadow-sm @error('nomor_hp') is-invalid @enderror" value="{{ old('nomor_hp') }}" required>
+
+                @error('nomor_hp')
                 <div class="invalid-feedback">
                     {{ $message }}
                 </div>
@@ -37,8 +46,8 @@
             </div>
         
             <div class="col-6 m-auto mt-4">
-                <label for="username" class="form-label @error('username') is-invalid @enderror">Username:</label>
-                <input type="text" name="username" class="form-control bg-body shadow-sm" value="{{ old('username') }}" required>
+                <label for="username" class="form-label">Username:</label>
+                <input type="text" name="username" class="form-control bg-body shadow-sm @error('username') is-invalid @enderror" value="{{ old('username') }}" required>
                 
                 @error('username')
                 <div class="invalid-feedback">
@@ -46,8 +55,8 @@
                 </div>
                 @enderror
 
-                <label for="password" class="form-label mt-3 @error('password') is-invalid @enderror">Password:</label>
-                <input type="password" name="password" class="form-control bg-body shadow-sm" required>
+                <label for="password" class="form-label mt-3">Password:</label>
+                <input type="password" name="password" class="form-control bg-body shadow-sm @error('password') is-invalid @enderror" required>
 
                 @error('password')
                 <div class="invalid-feedback">

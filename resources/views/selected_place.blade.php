@@ -57,7 +57,8 @@
 
         <div class="col-12 container mx-3 mt-3">
             <h1>{{ $name }}</h1>
-            <p> {!! $description !!} </p>
+            <h5 class="text-secondary">{{ $kecamatan ?? 'Kecamatan Belum Diatur' }}, {{ $kabupaten ?? 'Kabupaten Belum Diatur' }}</h5>
+            <p class="mt-3"> {!! $description !!} </p>
         </div>
     </div>
 

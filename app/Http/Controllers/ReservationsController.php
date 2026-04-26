@@ -27,8 +27,19 @@ class ReservationsController extends Controller
                     "place_id" => $place_data['place_id'],
                     "booking_for" => $place_data['booking_for'],
                     "total" => $total
-                ]; Reservations::create($place_data_postable);
-                return redirect('/places');
+                ];
+                $reservation = Reservations::create($place_data_postable);
+                return redirect('/history/receipt/' . $reservation->id);
+            } else return redirect('/admin');
+        } else return redirect('/login');
+    }
+
+    function show_receipt($id){
+        if(Auth::check()){
+            $username = auth()->user()->username;
+            if($this->is_user_not_admin($username)){
+                $reservation = Reservations::with(['place', 'user'])->where('user_id', auth()->user()->id)->findOrFail($id);
+                return view('receipt', compact('reservation'));
             } else return redirect('/admin');
         } else return redirect('/login');
     }

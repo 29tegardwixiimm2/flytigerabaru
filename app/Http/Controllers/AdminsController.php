@@ -37,8 +37,7 @@ class AdminsController extends Controller
     }
 
     public function admin_login_page(Request $request){
-        if($this->user_authenticate()) return back();
-        else if($request->session()->get('username')) return back();  
+        if($this->admin_authenticate_by_session($request)) return redirect('/admin/places');
         return view('admin');
     }
 
@@ -55,8 +54,8 @@ class AdminsController extends Controller
     }
 
     public function admin_login(Request $request){
-        if($this->user_authenticate()) return back();    
-        else if($request->session()->get('username')) return back();  
+        if($this->admin_authenticate_by_session($request)) return redirect('/admin/places');
+        if($this->user_authenticate()) Auth::logout();
         $dataset = $request->post();
         $res = Admins::where("username", $dataset['username'])->first();
         
@@ -104,7 +103,7 @@ class AdminsController extends Controller
         if($validate_data->fails()) {
             return redirect()->back()->withErrors($validate_data)->withInput($datas);
         } else {
-            $image_file = "/" .  $request->file('header_image')->store('place-images');
+            $image_file = "/" .  $request->file('header_image')->store('place-images', 'public');
             $new_place_data = [
                 "admin_id" => session('id'),
                 "header_image" => $image_file,
@@ -173,13 +172,17 @@ class AdminsController extends Controller
             "short_description" => 'required',
             "price" => 'required',
             "slug" => 'required',
-            "embedded_maps" => 'required|regex:/<iframe/|string|min:10'
+            "embedded_maps" => 'required|regex:/<iframe/|string|min:10',
+            "kabupaten" => 'required',
+            "kecamatan" => 'required'
         ]); if($validate_data->fails()) return redirect()->back()->withErrors($validate_data)->withInput($datas);
 
         
         $data_selected = Place::find($datas['place_id']);
         $dump = $data_selected->header_image;
         $data_selected->name = $datas['name'];
+        $data_selected->kabupaten = $datas['kabupaten'];
+        $data_selected->kecamatan = $datas['kecamatan'];
         $data_selected->description = $datas['description'];
         $data_selected->short_description = $datas['short_description'];
         $data_selected->price = $datas['price'];
@@ -187,8 +190,9 @@ class AdminsController extends Controller
         $data_selected->embedded_maps = $datas['embedded_maps'];
 
         if($request->file('header_image')){
-            $image_file = "/" .  $request->file('header_image')->store('place-images');
-            $data_selected->header_image = $image_file; $data_selected->update(); Storage::delete($dump);
+            $image_file = "/" .  $request->file('header_image')->store('place-images', 'public');
+            $data_selected->header_image = $image_file; $data_selected->update(); 
+            Storage::disk('public')->delete(ltrim($dump, '/'));
         } else $data_selected->update();
 
         return redirect('/admin/places');
@@ -243,5 +247,52 @@ class AdminsController extends Controller
 
     function get_ticket_data(){
         return redirect('/admin/ticket');
+    }
+
+    public function manage_users(Request $request){
+        if(!$this->admin_authenticate_by_session($request)) return redirect('/admin/login');
+        $users = User::all();
+        return view('admin_users', compact('users'));
+    }
+
+    public function update_user(Request $request){
+        if(!$this->admin_authenticate_by_session($request)) return redirect('/admin/login');
+        $request->validate([
+            'id' => 'required|exists:users,id',
+            'name' => 'required',
+            'email' => 'required|email',
+            'nomor_hp' => 'nullable|numeric',
+            'username' => 'required'
+        ]);
+
+        $user = User::find($request->post('id'));
+        if($user){
+            // Check if username is taken by another user or admin
+            $username = $request->post('username');
+            if($username != $user->username){
+                $taken = User::where('username', $username)->first() || Admins::where('username', $username)->first();
+                if($taken) return back()->with('error', 'Username sudah digunakan!');
+            }
+
+            $user->name = $request->post('name');
+            $user->email = $request->post('email');
+            $user->nomor_hp = $request->post('nomor_hp');
+            $user->username = $username;
+            $user->update();
+            return back()->with('success', 'Data user berhasil diubah!');
+        }
+        return back()->with('error', 'User tidak ditemukan!');
+    }
+
+    public function delete_user(Request $request){
+        if(!$this->admin_authenticate_by_session($request)) return redirect('/admin/login');
+        $user = User::find($request->post('id'));
+        if($user){
+            // Delete all reservations associated with this user first to prevent foreign key constraint errors
+            Reservations::where('user_id', $user->id)->delete();
+            $user->delete();
+            return back()->with('success', 'User dan semua pesanannya berhasil dihapus!');
+        }
+        return back()->with('error', 'User tidak ditemukan!');
     }
 }

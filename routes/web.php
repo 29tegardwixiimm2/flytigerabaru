@@ -73,6 +73,11 @@ Route::get('admin/places/{slug}', [PlaceController::class, 'preview_for_admin'])
 // search place - fitur searching
 Route::post('admin/places', [PlaceController::class, 'admin_search_place']);
 
+// manage users
+Route::get('admin/users', [AdminsController::class, 'manage_users']);
+Route::post('admin/users/update', [AdminsController::class, 'update_user']);
+Route::post('admin/users/delete', [AdminsController::class, 'delete_user']);
+
 // admin features
 Route::get('admin/places', [AdminsController::class, 'place_page_by_admin']);
 Route::get('admin/places/edit/{id}', [PlaceController::class, 'admin_place_edit']);
@@ -88,6 +93,7 @@ Route::get('/history', [UsersController::class, 'history_page']);
 Route::post('/history/cancel', [UsersController::class, 'cancel_booking']);
 Route::post('/history/change', [UsersController::class, 'change_booking']);
 Route::post('/history/change/validate', [UsersController::class, 'update_booking_date']);
+Route::get('/history/receipt/{id}', [ReservationsController::class, 'show_receipt']);
 Route::get('/history/recommendation', [UsersController::class, 'get_recommendation']);
 
 // next 

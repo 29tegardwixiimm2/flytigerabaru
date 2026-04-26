@@ -8,6 +8,7 @@
 <body>
     <p>Nama     :  {{ $name }}</p>
     <p>Email    :  {{ $email }}</p>
+    <p>Nomor HP :  {{ $nomor_hp ?? 'Belum diset' }}</p>
     <p>Username :  {{ $username }}</p>
     <p>Born at  :  {{ $created_at }}</p>
 </body>

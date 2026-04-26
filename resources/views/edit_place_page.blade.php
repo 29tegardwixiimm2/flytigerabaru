@@ -78,6 +78,40 @@
         </div>
 
         <div class="mb-3">
+            <label class="form-label" for="kabupaten">Kabupaten</label>
+            <select required class="form-control" name="kabupaten" id="kabupaten">
+                <option value="">Pilih Kabupaten</option>
+                <option value="Banyumas" {{ $kabupaten == 'Banyumas' ? 'selected' : '' }}>Banyumas</option>
+                <option value="Cilacap" {{ $kabupaten == 'Cilacap' ? 'selected' : '' }}>Cilacap</option>
+                <option value="Banjarnegara" {{ $kabupaten == 'Banjarnegara' ? 'selected' : '' }}>Banjarnegara</option>
+                <option value="Purbalingga" {{ $kabupaten == 'Purbalingga' ? 'selected' : '' }}>Purbalingga</option>
+                <option value="Kebumen" {{ $kabupaten == 'Kebumen' ? 'selected' : '' }}>Kebumen</option>
+            </select>
+
+            @if($errors->get('kabupaten'))
+            <a class="text-danger mt-1 text-decoration-none">
+                {{$errors->get('kabupaten')[0]}}
+            </a>
+            @endif
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="kecamatan">Kecamatan</label>
+            <select required class="form-control" name="kecamatan" id="kecamatan">
+                <option value="">Pilih Kecamatan</option>
+                @if($kecamatan)
+                <option value="{{ $kecamatan }}" selected>{{ $kecamatan }}</option>
+                @endif
+            </select>
+
+            @if($errors->get('kecamatan'))
+            <a class="text-danger mt-1 text-decoration-none">
+                {{$errors->get('kecamatan')[0]}}
+            </a>
+            @endif
+        </div>
+
+        <div class="mb-3">
             <label class="form-label" for="description">Deskripsi Lengkap</label>
             <textarea required class="form-control" type="text" name="description" style="height: 200px;">{{ $description }}</textarea>
 
@@ -134,6 +168,44 @@
 
         <button type="submit" class="btn w-100 mb-5 bg-orange-to-whitesmoke">Post Data</button>
     </form>
+    <script>
+        const kecamatanData = {
+            "Banyumas": ["Ajibarang", "Baturraden", "Banyumas", "Cilongok", "Gumelar", "Jatilawang", "Kalibagor", "Karanglewas", "Kebasen", "Kedungbanteng", "Kembaran", "Kemranjen", "Lumbir", "Patikraja", "Pekuncen", "Purwojati", "Purwokerto Barat", "Purwokerto Selatan", "Purwokerto Timur", "Purwokerto Utara", "Rawalo", "Sokaraja", "Somagede", "Sumbang", "Sumpiuh", "Tambak", "Wangon"],
+            "Cilacap": ["Adipala", "Bantarsari", "Binangun", "Cilacap Selatan", "Cilacap Tengah", "Cilacap Utara", "Cimanggu", "Cipari", "Dayeuhluhur", "Gandrungmangu", "Jeruklegi", "Kampung Laut", "Karangpucung", "Kawunganten", "Kedungreja", "Kesugihan", "Kroya", "Majenang", "Maos", "Nusawungu", "Patimuan", "Sampang", "Sidareja", "Wanareja"],
+            "Banjarnegara": ["Banjarmangu", "Banjarnegara", "Batur", "Bawang", "Kalibening", "Karangkobar", "Madukara", "Mandiraja", "Pagentan", "Pagedongan", "Pandanarum", "Pejawaran", "Punggelan", "Purwonegoro", "Purworejo Klampok", "Rakit", "Sigaluh", "Susukan", "Wanadadi", "Wanayasa"],
+            "Purbalingga": ["Bobotsari", "Bojongsari", "Bukateja", "Kaligondang", "Kalimanah", "Karanganyar", "Karangjambu", "Karangmoncol", "Karangreja", "Kejobong", "Kemangkon", "Kertanegara", "Mrebet", "Padamara", "Pengadegan", "Purbalingga", "Rembang"],
+            "Kebumen": ["Adimulyo", "Alian", "Ambal", "Ayah", "Bonorowo", "Buayan", "Buluspesantren", "Gombong", "Karanganyar", "Karanggayam", "Karangsambung", "Kebumen", "Klirong", "Kutowinangun", "Kuwarasan", "Mirit", "Padureso", "Pejagoan", "Petanahan", "Poncowarno", "Prembun", "Puring", "Rowokele", "Sadang", "Sempor", "Sruweng"]
+        };
+
+        const kabupatenSelect = document.getElementById('kabupaten');
+        const kecamatanSelect = document.getElementById('kecamatan');
+        const initialKecamatan = "{{ $kecamatan ?? '' }}";
+
+        // Function to render kecamatan options
+        function renderKecamatan(selectedKabupaten, selectedKecamatan) {
+            kecamatanSelect.innerHTML = '<option value="">Pilih Kecamatan</option>';
+            if (selectedKabupaten && kecamatanData[selectedKabupaten]) {
+                kecamatanData[selectedKabupaten].forEach(function(kecamatan) {
+                    const option = document.createElement('option');
+                    option.value = kecamatan;
+                    option.textContent = kecamatan;
+                    if (kecamatan === selectedKecamatan) {
+                        option.selected = true;
+                    }
+                    kecamatanSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Initialize on load
+        if (kabupatenSelect.value) {
+            renderKecamatan(kabupatenSelect.value, initialKecamatan);
+        }
+
+        kabupatenSelect.addEventListener('change', function() {
+            renderKecamatan(this.value, null);
+        });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 </body>
 </html>

@@ -76,17 +76,21 @@ class PlaceController extends Controller
             "short_description" => 'required',
             "price" => 'required',
             "slug" => 'required',
-            "embedded_maps" => 'required|regex:/<iframe/|string|min:10'
+            "embedded_maps" => 'required|regex:/<iframe/|string|min:10',
+            "kabupaten" => 'required',
+            "kecamatan" => 'required'
         ]);
 
         if($validate_data->fails()) {
             return redirect()->back()->withErrors($validate_data)->withInput($datas);
         } else {
-            $image_file = "/" .  $request->file('header_image')->store('place-images');
+            $image_file = "/" .  $request->file('header_image')->store('place-images', 'public');
             $new_place_data = [
                 "admin_id" => session('id'),
                 "header_image" => $image_file,
                 "name" => $datas['name'],
+                "kabupaten" => $datas['kabupaten'],
+                "kecamatan" => $datas['kecamatan'],
                 "description" => $datas['description'],
                 "short_description" => $datas['short_description'],
                 "price" => $datas['price'],

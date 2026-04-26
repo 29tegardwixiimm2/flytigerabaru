@@ -82,6 +82,8 @@
             <div class="row container shadow bg-body rounded rounded-start">
                 <div class="col text-center py-4">
                     <h4>{{ auth()->user()->name }}</h4>
+                    <p class="text-muted mb-1">{{ auth()->user()->email }}</p>
+                    <p class="text-muted mb-0">{{ auth()->user()->nomor_hp ?? 'Nomor HP belum diset' }}</p>
                 </div>
             </div>
 
@@ -199,6 +201,9 @@
                                     <div class="">
                                         <a class="mt-2 mb-1 mx-1 btn-primary btn rounded shadow bg-body-tertiary" href="/places/place/{{$history_data->place->slug}}">
                                             Lihat Tempat
+                                        </a>
+                                        <a class="mt-2 mb-1 mx-1 btn-success btn rounded shadow bg-body-tertiary text-white" href="/history/receipt/{{$history_data->id}}">
+                                            Lihat Struk
                                         </a>
                                     </div>
                                 </div>

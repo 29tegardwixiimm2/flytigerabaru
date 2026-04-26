@@ -36,10 +36,19 @@ class UsersController extends Controller
     }
 
     function register_handler(Request $request){
+        $request->validate([
+            'email' => 'required|email',
+            'nomor_hp' => 'required|numeric'
+        ], [
+            'email.email' => 'isian tidak sesuai',
+            'nomor_hp.numeric' => 'isian harus format angka',
+        ]);
+
         $data = $request->post();
         $dataset = [
             "name" => $data['name'],
             "email" => $data['email'],
+            "nomor_hp" => $data['nomor_hp'],
             "username" => $data['username'],
             "password" => bcrypt($data['password']),
             "remember_token" => $data['_token']

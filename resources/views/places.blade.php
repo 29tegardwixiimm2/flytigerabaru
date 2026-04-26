@@ -94,6 +94,10 @@
                                 <div class="admin-name">
                                     <b><p>Uploaded By : {{ $data_place->admin->name }}</p></b>
                                 </div>
+
+                                <div class="location">
+                                    <b><p>Lokasi : {{ $data_place->kecamatan ?? 'Kecamatan Belum Diatur' }}, {{ $data_place->kabupaten ?? 'Kabupaten Belum Diatur' }}</p></b>
+                                </div>
                                 
                                 <a class="btn w-100 bg-orange-to-whitesmoke" href="/places/place/{{ $data_place->slug }}">Booking Sekarang</a>
                             </div>
@@ -117,6 +121,10 @@
 
                                 <div class="admin-name">
                                     <b><p>Uploaded By : {{ $data_place->admin->name }}</p></b>
+                                </div>
+
+                                <div class="location">
+                                    <b><p>Lokasi : {{ $data_place->kecamatan ?? 'Kecamatan Belum Diatur' }}, {{ $data_place->kabupaten ?? 'Kabupaten Belum Diatur' }}</p></b>
                                 </div>
                                 
                                 <a class="btn w-100 bg-orange-to-whitesmoke" href="/places/place/{{ $data_place->slug }}">Booking Sekarang</a>
